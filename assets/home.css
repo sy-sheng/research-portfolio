@@ -1,0 +1,12 @@
+.profile-intro{grid-template-columns:1fr}
+.profile-intro .lede{max-width:630px}
+.portfolio-download{margin:16px 0 0}
+.project-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.additional-research{margin-top:34px}
+.project-image{aspect-ratio:3/2;min-height:0}
+.project-image>img{height:100%;max-height:none;object-fit:contain}
+.energy-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.cover-panel{display:block;min-width:0}
+.cover-label{display:block;margin-bottom:8px;font-size:12px;line-height:1.4;color:var(--muted)}
+.energy-cover img{width:100%;height:auto;max-height:none}
+@media(max-width:620px){.additional-research{margin-top:28px}.cover-label{min-height:2.8em}}

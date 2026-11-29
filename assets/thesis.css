@@ -1,0 +1,20 @@
+.thesis-page{max-width:860px;margin:0 auto}
+.thesis-page .project-head{margin-bottom:26px}
+.thesis-page .project-head .lede{max-width:720px;font-size:18px}
+.thesis-page .project-meta dt{font-size:14px}
+.thesis-page .project-meta dd{font-size:14px}
+.thesis-page .content{max-width:none;margin:0}
+.thesis-page .content h2{font-size:25px;margin:38px 0 14px}
+.thesis-page .content>section>p{max-width:790px;font-size:16px;line-height:1.75}
+.thesis-page .thesis-figure{width:100%;margin:28px 0 38px}
+.thesis-page .thesis-figure>a{display:block}
+.thesis-page .thesis-figure img{width:100%;height:auto}
+.thesis-page .thesis-figure figcaption{font-size:14px;line-height:1.6;padding-top:12px;max-width:790px}
+.thesis-page .thesis-figure figcaption a{display:inline;margin-left:5px}
+.thesis-page details{margin:27px 0;padding:15px 0}
+.thesis-page summary{font-size:15px;font-weight:400}
+.thesis-page details p{font-size:15px!important;line-height:1.75;margin:16px 0 4px}
+.thesis-page .thesis-credit{border-top:1px solid var(--line);padding-top:21px;margin-top:30px;font-size:14px;color:var(--muted);line-height:1.8}
+.thesis-page .content>section>.coursework-credit{font-size:14px;color:var(--muted);line-height:1.8;margin-top:15px}
+@media(max-width:620px){.thesis-page .project-head .lede{font-size:17px}.thesis-page .project-meta{grid-template-columns:1fr}.thesis-page .project-meta div:last-child{grid-column:auto}.thesis-page .content h2{font-size:23px;margin-top:32px}.thesis-page .thesis-figure{margin:24px 0 30px}}
+@media print{.thesis-page .content h2{margin-top:24px}.thesis-page details .detail-body{display:block}.thesis-page .thesis-figure{break-inside:avoid}}

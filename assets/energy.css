@@ -1,0 +1,22 @@
+.energy-page{max-width:860px;margin:0 auto}
+.energy-page .baseline-pair,.energy-page .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:26px 0 32px}
+.energy-page .baseline-pair h3,.energy-page .figure-pair h3{margin:0 0 10px}
+.energy-page .baseline-pair .energy-figure,.energy-page .figure-pair .energy-figure{margin:0}
+.energy-page .figure-total{font-size:15px;color:var(--muted);margin:0 0 16px}
+.energy-page .map-legend{margin:14px 0 0;font-size:12px;line-height:1.5}
+.energy-page .map-legend p{font-size:12px;margin:0 0 6px}
+.energy-page .map-legend ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:0}
+.energy-page .map-legend li{display:flex;align-items:center;gap:6px;margin:0;padding:0}
+.energy-page .legend-swatch{display:inline-block;width:17px;height:12px;border:1px solid #bbb;flex-shrink:0}
+.energy-page .energy-figure .map-colorbar{width:100%;height:auto;margin:12px 0 0}
+.energy-page .portrait-figure .map-legend{max-width:640px;margin:14px auto 0}
+.energy-page .content .figure-pair .energy-figure>a{min-width:0}
+@media(max-width:620px){.energy-page .baseline-pair,.energy-page .figure-pair{grid-template-columns:1fr;gap:30px}}
+.energy-page .project-head{margin-bottom:26px}.energy-page .project-head h1{font-size:clamp(32px,4vw,42px)}.energy-page .project-head .lede{max-width:740px;font-size:18px}
+.energy-page .energy-nav{display:flex;flex-wrap:wrap;gap:8px 22px;border-bottom:1px solid var(--line);padding:0 0 20px;margin:0 0 34px;font-size:14px}.energy-page .energy-nav a{color:var(--muted);text-decoration:none}.energy-page .energy-nav a:hover{color:var(--accent);text-decoration:underline}
+.energy-page .content{max-width:none;margin:0}.energy-page .content h2{font-size:25px;margin:40px 0 14px;font-weight:600}.energy-page .content>p{font-size:16px;line-height:1.75}.energy-page .content h3{font-size:18px;margin:23px 0 12px}
+.energy-page details{margin:18px 0 30px;padding:13px 0}.energy-page summary{font-size:14px;line-height:1.6;font-weight:400}.energy-page .detail-body{padding:5px 0 8px}.energy-page details p{font-size:15px!important;line-height:1.75;margin:15px 0}.energy-page details .equation{font-family:Arial,Helvetica,sans-serif;font-size:15px!important;padding:12px 15px;background:#f6f6f6;line-height:1.85;overflow-wrap:anywhere}
+.energy-page .table-wrap{margin:20px 0;overflow-x:auto}.energy-page table{min-width:580px;font-size:14px}.energy-page caption{text-align:left;color:var(--muted);font-size:14px;line-height:1.5;padding-bottom:9px}.energy-page th,.energy-page td{vertical-align:top;line-height:1.65;padding:11px 12px}.energy-page th[scope=row]{background:transparent;font-weight:600;width:23%}.energy-page td{min-width:150px}
+.energy-page .energy-figure{width:100%;margin:28px 0 30px}.energy-page .energy-figure img{width:100%;height:auto}.energy-page .energy-figure figcaption{font-size:13px;line-height:1.65;max-width:none;padding-top:13px}.energy-page .energy-figure figcaption a{display:inline-block;margin-left:5px}.energy-page .portrait-figure>a{max-width:640px;margin:0 auto}.energy-page .example-figure>a{max-width:400px;margin:0 auto}.energy-page .detail-figure{margin:26px 0 30px}.energy-page .project-status-note{border-top:1px solid var(--line);margin-top:40px;padding-top:4px}.energy-page .project-status-note h2{font-size:21px;margin-top:22px}.energy-page .project-status-note>p{font-size:14px;color:var(--muted)}
+@media(max-width:620px){.energy-page .energy-nav{gap:8px 18px}.energy-page .project-head .lede{font-size:17px}.energy-page .content h2{font-size:23px;margin-top:34px}.energy-page .project-meta{grid-template-columns:1fr}.energy-page .project-meta div:last-child{grid-column:auto}.energy-page .hero-figure{margin:22px 0 30px}.energy-page table{min-width:560px}.energy-page th,.energy-page td{padding:10px}.energy-page .table-wrap{overscroll-behavior-x:contain}}
+@media print{.energy-page .energy-nav{display:none}.energy-page .content h2{margin-top:24px}.energy-page details .detail-body{display:block}.energy-page .table-wrap{overflow:visible}.energy-page table{min-width:0}}

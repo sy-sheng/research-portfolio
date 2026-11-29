@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 236" role="img" aria-labelledby="title desc">
+<title id="title">From comparable cells to PV growth scenarios</title><desc id="desc">Compare cells of the same urban texture and demand quartile. Rank their visual PV coverage, penetration and generation to estimate relative adoption. Combine remaining adoption room with suitability, demand rank and classification confidence to assign scenario multipliers.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#69777d"/></marker></defs><rect width="1040" height="236" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif"><g font-size="16" fill="#727272"><text x="16" y="32">01</text><text x="374" y="32">02</text><text x="732" y="32">03</text></g>
+<g stroke="#cbd3d6"><path d="M16 48 H304"/><path d="M374 48 H662"/><path d="M732 48 H1020"/></g>
+<g fill="#222" font-size="23" font-weight="600"><text x="16" y="86">Compare similar cells</text><text x="374" y="86">Estimate adoption room</text><text x="732" y="86">Construct scenarios</text></g>
+<g fill="#4c5153" font-size="18"><text x="16" y="122">Same urban texture</text><text x="16" y="151">× demand quartile</text><text x="374" y="122">Visual PV, penetration and</text><text x="374" y="151">generation ranks within peers</text><text x="732" y="122">Opportunity score →</text><text x="732" y="151">conservative / optimistic growth</text></g>
+<g fill="none" stroke="#69777d" stroke-width="1.5" marker-end="url(#arrow)"><path d="M319 120 H354"/><path d="M677 120 H712"/></g>
+<text x="16" y="212" fill="#666" font-size="17">Lower relative adoption leaves more room; suitability, demand and confidence also enter the opportunity score.</text></g></svg>

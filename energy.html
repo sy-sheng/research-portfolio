@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Solar PV detection, energy modelling and regional and community storage siting in the Amsterdam Metropolitan Area."><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light"><title>Planning distributed energy storage — Siyuan Sheng</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=41adc9763a"><link rel="stylesheet" href="assets/energy.css?v=b73959e19e"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="site-header"><a class="brand" href="index.html">Siyuan Sheng</a><nav aria-label="Main navigation"><a href="index.html#research">Research</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a></nav></header>
+<main id="main" class="energy-page"><a class="breadcrumb" href="index.html#research">← Selected research</a><header class="project-head"><div class="eyebrow">Amsterdam metropolitan area</div><h1>Planning distributed energy storage</h1><p class="lede">How should storage locations respond to local solar generation, electricity demand and future PV growth? A study of the Amsterdam Metropolitan Area.</p></header><dl class="project-meta"><div><dt>Contribution</dt><dd>Independent research · Sole author</dd></div><div><dt>Status</dt><dd>Presented at SIGraDi 2026<br>Full paper accepted</dd></div><div><dt>Methods</dt><dd>Satellite image analysis · Energy modelling · Facility location</dd></div></dl><nav class="energy-nav" aria-label="Project sections">
+  <a href="#question">Question</a><a href="#baseline">Energy estimates</a><a href="#image-models">Satellite imagery</a><a href="#scenarios">PV growth</a><a href="#regional">Regional hubs</a><a href="#community">Community hubs</a><a href="#discussion">What this shows</a>
+</nav>
+
+<section class="content" id="question" aria-labelledby="question-heading">
+  <h2 id="question-heading">Storage priorities under changing solar generation</h2>
+  <p>Solar generation and electricity demand vary across the region and through the day. This study brings them onto a shared grid across 21 municipalities, then asks two siting questions. Where could regional hubs serve areas with high annual PV or electricity demand? Where could community hubs serve nearby places with recurring midday surplus and later demand? Satellite imagery helps describe existing PV and urban form. Two PV-growth scenarios test whether the selected regional locations persist as generation increases.</p>
+</section>
+
+<section class="content" id="baseline" aria-labelledby="baseline-heading">
+  <h2 id="baseline-heading">Mapping generation and demand onto a common grid</h2>
+  <p>The first step estimates annual PV generation and grid-delivered electricity for 8,463 cells. Municipal PV capacity and regional solar yields provide generation totals, while household and business statistics provide demand. Allocation rules distribute these totals across the grid, with image-based evidence helping locate commercial PV. The resulting baseline contains 1.054 TWh/year of generation and 9.136 TWh/year of delivered demand. Their cell-level ratio, G/D, describes PV penetration and feeds the later comparisons.</p>
+  <div class="baseline-pair">
+    <div><h3>Annual solar generation</h3><p class="figure-total">1.054 TWh/year</p><figure class="energy-figure"><a href="assets/energy-baseline-pv-original.jpeg" aria-label="Open full-size figure: Original map of annual solar generation on the study grid"><img src="assets/energy-baseline-pv-original.jpeg" alt="Original map of annual solar generation on the study grid" width="3871" height="4020" loading="lazy"></a><div class="map-legend"><p>Generation · MWh/year per cell</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#F1EEF6;opacity:0.8"></span>0–10.1</li><li><span class="legend-swatch" aria-hidden="true" style="background:#BDC9E1;opacity:0.8"></span>10.1–37.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#74A9CF;opacity:0.8"></span>37.3–63.7</li><li><span class="legend-swatch" aria-hidden="true" style="background:#2B8CBE;opacity:0.8"></span>63.7–171.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#045A8D;opacity:0.8"></span>&gt;171.3</li></ul></div><figcaption>Annual PV estimates from CBS capacity totals, regional yields and spatial allocation. <a href="assets/energy-baseline-pv-original.jpeg">View full-size figure</a></figcaption></figure></div>
+    <div><h3>Annual grid-delivered electricity</h3><p class="figure-total">9.136 TWh/year</p><figure class="energy-figure"><a href="assets/energy-baseline-demand-original.png" aria-label="Open full-size figure: Original map of annual grid-delivered electricity demand on the study grid"><img src="assets/energy-baseline-demand-original.png" alt="Original map of annual grid-delivered electricity demand on the study grid" width="1733" height="1800" loading="lazy"></a><div class="map-legend"><p>Delivered demand · MWh/year per cell</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#FFF5F0;opacity:0.8"></span>0–12</li><li><span class="legend-swatch" aria-hidden="true" style="background:#FCBEA5;opacity:0.8"></span>12–58.4</li><li><span class="legend-swatch" aria-hidden="true" style="background:#FB7050;opacity:0.8"></span>58.4–413.2</li><li><span class="legend-swatch" aria-hidden="true" style="background:#D32020;opacity:0.8"></span>413.2–1,548.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#67000D;opacity:0.8"></span>&gt;1,548.3</li></ul></div><figcaption>Annual grid delivery estimated from CBS household and business records. <a href="assets/energy-baseline-demand-original.png">View full-size figure</a></figcaption></figure></div>
+  </div>
+  <details>
+    <summary>Data sources, allocation rules and assumptions</summary>
+    <div class="detail-body">
+      <figure class="energy-figure detail-figure"><a href="assets/energy-allocation.svg" aria-label="Open full-size figure: Allocation diagram from residential capacity, business PV and delivery statistics to cell-level generation and demand"><img src="assets/energy-allocation.svg" alt="Allocation diagram from residential capacity, business PV and delivery statistics to cell-level generation and demand" width="1040" height="490" loading="lazy"></a><figcaption>Allocation steps used to build the annual energy grid. Residential PV shares depend on delivered-demand shares; the table below describes this assumption and the other allocation rules. <a href="assets/energy-allocation.svg">View full-size figure</a></figcaption></figure>
+      <div class="table-wrap"><table>
+        <caption>Inputs to the energy baseline</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Construction</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Spatial framework</th><td>500 × 500 m model grid in EPSG:3857; 21 municipalities and 8,463 analytical cells. Images, statistical areas and model outputs are joined through grid IDs.</td></tr>
+          <tr><th scope="row">Residential PV</th><td>Allocate official municipal residential PV capacity in proportion to residential delivered-demand shares; multiply capacity by residential regional yield.</td></tr>
+          <tr><th scope="row">Commercial PV</th><td>Allocate official business-PV totals using statistical PV distribution and visual/context proxies, including detection and texture outputs; multiply capacity by business regional yield.</td></tr>
+          <tr><th scope="row">Delivered demand</th><td>Use CBS household statistics and area overlap for residential demand. Allocate business electricity with business-count weights and rescale it to the 2024 district totals.</td></tr>
+          <tr><th scope="row">PV penetration</th><td>Annual estimated generation G divided by annual grid-delivered demand D. Ratios are evaluated for cells with D &gt; 10 MWh/year. Delivered demand is not total electricity consumption including on-site self-consumption.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Sources include CBS municipal capacity statistics, WijkBuurtkaart 2024 v2, business-delivery statistics, RVO business-PV information and PVGIS solar profiles. GIS processing aligns their spatial units before the energy calculations.</p>
+      <p>Residential PV generation and demand share an allocation input. With a common municipal yield, their residential ratio is constant within a municipality. An independent PV-location or roof-based allocation would be needed to test how this assumption affects the selected hubs.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="image-models" aria-labelledby="image-heading">
+  <h2 id="image-heading">Using satellite imagery to locate PV and describe urban form</h2>
+  <p>Two image models add different information to the grid. YOLOv11 detects visible PV arrays and records the share of each image covered by detection boxes. ResNet18 assigns an urban-texture class. The detector returns positive predictions in 1,921 cells, while the classifier assigns one of five labels to 8,426 cells. These mapped predictions help allocate commercial PV and compare adoption among places with similar urban form and demand.</p>
+  <div class="figure-pair">
+    <div><h3>Detected PV coverage</h3><figure class="energy-figure"><a href="assets/energy-pv-coverage-map.png" aria-label="Open full-size figure: Predicted PV detection-box coverage mapped to the analytical grid"><img src="assets/energy-pv-coverage-map.png" alt="Predicted PV detection-box coverage mapped to the analytical grid" width="2920" height="3055" loading="lazy"></a><img class="map-colorbar" src="assets/energy-pv-coverage-legend.png" alt="Detected image coverage on a logarithmic scale, from 0.01% through 0.1%, 1%, 10% to 26.6% and above" width="2400" height="200" loading="lazy"><figcaption>YOLOv11 predictions mapped by image ID. The colour measures the share of each image covered by detection boxes. Positive predictions occur in 1,921 cells (22.7% of the grid). <a href="assets/energy-pv-coverage-map.png">View full-size figure</a></figcaption></figure></div>
+    <div><h3>Predicted urban texture</h3><figure class="energy-figure"><a href="assets/energy-texture-map.png" aria-label="Open full-size figure: Map of five predicted urban-texture classes across the study grid, with category legend"><img src="assets/energy-texture-map.png" alt="Map of five predicted urban-texture classes across the study grid, with category legend" width="2960" height="3055" loading="lazy"></a><div class="map-legend"><p>Original training categories</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#d8dee9;opacity:0.88"></span>Nature Road</li><li><span class="legend-swatch" aria-hidden="true" style="background:#355070;opacity:0.88"></span>Industrial Commercial</li><li><span class="legend-swatch" aria-hidden="true" style="background:#6d597a;opacity:0.88"></span>High Dense</li><li><span class="legend-swatch" aria-hidden="true" style="background:#b56576;opacity:0.88"></span>Luxury</li><li><span class="legend-swatch" aria-hidden="true" style="background:#e56b6f;opacity:0.88"></span>Low Dense</li><li><span class="legend-swatch" aria-hidden="true" style="background:#adb5bd;opacity:0.88"></span>Unclassified</li></ul></div><figcaption>ResNet18 predictions mapped by image ID. Five training categories cover 8,426 cells, with 37 left unclassified. Texture labels define the peer groups used to compare PV adoption. <a href="assets/energy-texture-map.png">View full-size figure</a></figcaption></figure></div>
+  </div>
+  <details>
+    <summary>How the image models work and how they were checked</summary>
+    <div class="detail-body">
+      <h3>From an image to a grid attribute</h3>
+      <p>For detection, each bounding box carries a confidence score. The union of box areas gives the image-coverage measure, counting overlaps once. For classification, the highest-scoring texture label and its confidence are retained. Image identifiers link both outputs to grid cells. Texture and demand then define the peer groups used in the next step.</p>
+      <figure class="energy-figure example-figure detail-figure"><a href="assets/energy-pv-detection.png" aria-label="Open full-size figure: Satellite tile with two YOLOv11 PV detections labelled 89 and 97 percent confidence"><img src="assets/energy-pv-detection.png" alt="Satellite tile with two YOLOv11 PV detections labelled 89 and 97 percent confidence" width="800" height="798" loading="lazy"></a><figcaption>One archived prediction illustrating the detector output. The two boxes carry confidence scores of 89% and 97%. This tile illustrates the method, with model performance reported separately below. <a href="assets/energy-pv-detection.png">View full-size figure</a></figcaption></figure>
+      <div class="table-wrap"><table>
+        <caption>Two image-analysis tasks</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Method and output</th><th scope="col">Reported validation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">YOLOv11</th><td>Object detection from satellite tiles annotated with PV bounding boxes. Outputs: detections, confidence and the union of detection-box areas divided by image area.</td><td>Precision 93.4%; recall 83.6%; F1 88.2%; mAP@50 91.8%.</td></tr>
+          <tr><th scope="row">ResNet18</th><td>Transfer learning on a 398-image labelled archive, with five urban-texture classes. Outputs: predicted class and classification confidence.</td><td>Reported accuracy: 90.0%.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Detection-box coverage serves as a visual proxy for PV presence. Installed capacity is anchored to official totals. The texture labels are the original training categories, including the label “Luxury”, and carry the assumptions of that classification scheme.</p>
+      <p>The table reproduces the archived model metrics. Detector sample counts differ between the manuscript and model record. The available archive lacks the complete split-level labels and predictions needed to recompute these scores. Deployment images still need independent manual review, particularly where a tile contains several land uses.</p>
+      <p>The archived example montage selects detection tiles with high coverage and classification tiles with high confidence. Some boxes and labels appear inconsistent with the visible scene, so these examples require manual checking before they can support an accuracy claim. <a href="assets/energy-cv-original.png">Inspect the archived prediction examples</a>.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="scenarios" aria-labelledby="scenarios-heading">
+  <h2 id="scenarios-heading">Testing where further PV adoption might occur</h2>
+  <p>Cells with the same predicted texture and a similar demand level form peer groups. Within each group, detected PV, penetration and annual generation describe relative adoption. Lower adoption leaves more assumed room for growth, adjusted for texture suitability and demand. Conservative and optimistic multipliers then increase generation in these locations, producing regional totals of 1.220 and 1.536 TWh/year. Both scenarios hold annual demand and yield fixed and test illustrative patterns of expansion.</p>
+  <figure class="energy-figure portrait-figure"><a href="assets/energy-peer-map-original.png" aria-label="Open full-size figure: Original map of relative solar opportunity scores"><img src="assets/energy-peer-map-original.png" alt="Original map of relative solar opportunity scores" width="1733" height="1800" loading="lazy"></a><div class="map-legend"><p>Relative PV opportunity score</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#FCFBFD;opacity:0.8"></span>0–2.6</li><li><span class="legend-swatch" aria-hidden="true" style="background:#A39FCB;opacity:0.8"></span>2.6–18.7</li><li><span class="legend-swatch" aria-hidden="true" style="background:#3F007D;opacity:0.8"></span>&gt;18.7</li></ul></div><figcaption>The score combines adoption room with assumed suitability, demand and classification confidence. The map uses three display bands. Growth multipliers use the percentile classes listed in the method details. <a href="assets/energy-peer-map-original.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Peer groups, scoring weights and growth multipliers</summary>
+    <div class="detail-body">
+      <figure class="energy-figure detail-figure"><a href="assets/energy-peer-steps.svg" aria-label="Open full-size figure: Three steps from comparable peer cells through relative adoption to PV growth scenarios"><img src="assets/energy-peer-steps.svg" alt="Three steps from comparable peer cells through relative adoption to PV growth scenarios" width="1040" height="236" loading="lazy"></a><figcaption>Peer comparison estimates relative adoption room. The opportunity score then determines which growth multipliers apply in each scenario. <a href="assets/energy-peer-steps.svg">View full-size figure</a></figcaption></figure>
+      <p>Peers share an urban-texture class and demand quartile. Within each group, the three adoption indicators are ranked on a 0–1 scale.</p>
+      <p class="equation">Adoption rank = 0.40 × visual-PV rank + 0.35 × penetration rank + 0.25 × generation rank<br>Adoption room = 1 − adoption rank</p>
+      <p class="equation">Opportunity score = 100 × suitability × within-class demand rank × adoption room × confidence factor<br>Confidence factor = 0.65 + 0.35 × classification confidence</p>
+      <p>The weights express study-defined priorities. Suitability represents the relative plausibility of further PV adoption in each texture class. Demand rank retains the scale of electricity use; the confidence factor reduces the influence of uncertain classifications.</p>
+      <div class="table-wrap"><table>
+        <caption>Scoring choices and their basis</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Value or rule</th><th scope="col">Basis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adoption weights</th><td>Visual PV 0.40; penetration 0.35; annual generation 0.25.</td><td>Study-defined weights; compared with three alternatives below, rather than fitted as optimal coefficients.</td></tr>
+          <tr><th scope="row">Texture suitability</th><td>Industrial Commercial 0.90; Luxury 0.85; Low Dense 0.78; High Dense 0.55; Nature Road and Unclassified 0.</td><td>Assumed class coefficients. The exact values are not empirically calibrated.</td></tr>
+          <tr><th scope="row">Classification confidence</th><td>0.65 + 0.35C, bounded to [0.65, 1], where C is the ResNet18 class confidence.</td><td>A bounded adjustment to the score, not an uncertainty interval.</td></tr>
+          <tr><th scope="row">Opportunity classes</th><td>Very high: ≥90th percentile; high: ≥75th percentile; medium: other positive scores. Percentiles use all eligible, positive-scoring cells together.</td><td>Relative thresholds for scenario assignment, not physical roof-capacity thresholds.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>Multipliers applied to current PV generation</caption>
+        <thead><tr><th scope="col">Opportunity class</th><th scope="col">Conservative</th><th scope="col">Optimistic</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Very high</th><td>1.80×</td><td>2.50×</td></tr>
+          <tr><th scope="row">High</th><td>1.40×</td><td>2.00×</td></tr>
+          <tr><th scope="row">Medium</th><td>1.15×</td><td>1.50×</td></tr>
+          <tr><th scope="row">Other / ineligible</th><td>1.00×</td><td>1.00×</td></tr>
+        </tbody>
+      </table></div>
+      <p>The multipliers are illustrative scenario choices, not fitted forecasts. The sensitivity analysis varied the adoption-rank weights: 60/25/15, 25/55/20 and 50/40/10 retained 319, 339 and 346 of the baseline’s top 370 opportunity cells (86.2%, 91.6% and 93.5%). This checks the ranking under those weights, not the growth multipliers.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="regional" aria-labelledby="regional-heading">
+  <h2 id="regional-heading">Locating regional hubs around annual energy priorities</h2>
+  <p>A weighted p-median model selects six hubs to reduce distances to cells with high annual PV penetration or electricity demand. Under current conditions, it assigns 2,663 priority cells to hubs drawn from 3,636 candidates. Repeating the analysis with the same hub budget retains five of the six locations under conservative PV growth and one under optimistic growth. The comparison shows how much the selected layout depends on the assumed distribution of future generation.</p>
+  <figure class="energy-figure portrait-figure"><a href="assets/energy-regional-ppt.png" aria-label="Open full-size figure: Original map of six selected regional storage hubs and their priority cells"><img src="assets/energy-regional-ppt.png" alt="Original map of six selected regional storage hubs and their priority cells" width="1733" height="1800" loading="lazy"></a><div class="map-legend"><p>Background PV generation · MWh/year per cell</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#F1EEF6;opacity:0.8"></span>0–10.1</li><li><span class="legend-swatch" aria-hidden="true" style="background:#BDC9E1;opacity:0.8"></span>10.1–37.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#74A9CF;opacity:0.8"></span>37.3–63.7</li><li><span class="legend-swatch" aria-hidden="true" style="background:#2B8CBE;opacity:0.8"></span>63.7–171.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#045A8D;opacity:0.8"></span>&gt;171.3</li></ul></div><figcaption>The current regional layout assigns 2,663 priority cells in red to six hubs marked by white crosses. The blue background shows annual PV generation. <a href="assets/energy-regional-ppt.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Priority weights, candidate sites and optimisation parameters</summary>
+    <div class="detail-body">
+      <p>Let G be annual PV generation, D grid-delivered demand, P = G/D and E = max(G − D, 0). Cells must have D &gt; 10 MWh/year. “High” denotes the top quartile of demand or penetration.</p>
+      <div class="table-wrap"><table>
+        <caption>Annual priority weights before normalisation</caption>
+        <thead><tr><th scope="col">Priority group</th><th scope="col">Weight</th><th scope="col">Reason for the term</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">High demand and penetration</th><td>E + 0.30D</td><td>Combine positive annual balance with additional emphasis on high-demand locations.</td></tr>
+          <tr><th scope="row">High penetration only</th><td>E + 0.10D × max(P − 0.5, 0); also require D ≥ 50 MWh/year.</td><td>Retain a PV-priority signal even when annual generation remains below demand.</td></tr>
+          <tr><th scope="row">High demand only</th><td>0.20D</td><td>Include demand-management priorities where positive annual balance is absent.</td></tr>
+        </tbody>
+      </table></div>
+      <p>These coefficients encode planning preferences; they were not estimated from measured storage requirements. The resulting weights are normalised before hub selection.</p>
+      <div class="table-wrap"><table>
+        <caption>Regional model settings</caption>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Setting and basis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Candidates</th><td>D &gt; 10 MWh/year and penetration in the top half. This is a planning screen for locations with relative PV presence, not a site-feasibility assessment.</td></tr>
+          <tr><th scope="row">Objective</th><td>Minimise Σᵢ mᵢ minⱼ∈S dᵢⱼ<sup>1.5</sup>. Each priority cell is assigned to its nearest selected hub; no maximum service radius is imposed.</td></tr>
+          <tr><th scope="row">Distance and exponent</th><td>Euclidean distance between grid centres in EPSG:3857, raised to 1.5 to penalise longer connections. Exponents 1, 1.5 and 2 were tested. These are projected grid distances, not ground-distance or electrical-loss estimates.</td></tr>
+          <tr><th scope="row">Hub count</th><td>Tested K = 2–8; K = 6 is the common illustrative budget across scenarios. Weighted mean distance falls from 5.688 km at K6 to 5.080 km at K7 and 4.679 km at K8.</td></tr>
+          <tr><th scope="row">Search</th><td>Greedy addition followed by one-for-one location swaps. This improves the objective locally without guaranteeing a global optimum.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The coefficient sweep replaces 0.30, 0.10 and 0.20 in the three weight formulas with t₁, t₂ and t₃, respectively. It uses t₁ ∈ {0.10, 0.20, 0.30, 0.40, 0.50}, t₂ ∈ {0.05, 0.10, 0.15, 0.20} and t₃ ∈ {0.10, 0.20, 0.30, 0.40}: 5 × 4 × 4 = 80 combinations. Demand cells, candidates, the 0.5 penetration activation point, K6 and the 1.5 distance exponent stay fixed. Two of the six reference hubs were selected in every run.</p>
+      <figure class="energy-figure portrait-figure detail-figure"><a href="assets/energy-regional-conservative-original.jpg" aria-label="Open full-size figure: Original QGIS map of the conservative future regional layout, showing six hubs and priority-cell assignments"><img src="assets/energy-regional-conservative-original.jpg" alt="Original QGIS map of the conservative future regional layout, showing six hubs and priority-cell assignments" width="3871" height="4020" loading="lazy"></a><figcaption>Original conservative-scenario mapping. White crosses mark six selected hubs; red points and connecting lines show priority cells and their assignments. The blue background retains current annual PV generation. Five current hub cells remain selected; the separate optimistic run retains one of six. <a href="assets/energy-regional-conservative-original.jpg">View full-size figure</a></figcaption></figure>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="community" aria-labelledby="community-heading">
+  <h2 id="community-heading">Locating community hubs around recurring daily mismatch</h2>
+  <p>The community analysis asks where midday PV surplus coincides with later demand. Seasonal PVGIS profiles and modelled demand curves estimate this recurring mismatch. A maximal covering location model selects twelve hubs to serve nearby cells with similar curves and overlapping active seasons. The current layout serves 514 of 2,355 eligible cells and captures 58.0% of the total mismatch score after adjustment for service matching. Its weighted mean assignment distance is 775.6 m.</p>
+  <figure class="energy-figure portrait-figure"><a href="assets/energy-community-ppt.png" aria-label="Open full-size figure: Twelve selected community hubs, eligible mismatch cells and assignment lines under current conditions"><img src="assets/energy-community-ppt.png" alt="Twelve selected community hubs, eligible mismatch cells and assignment lines under current conditions" width="1733" height="1800" loading="lazy"></a><div class="map-legend"><p>Background PV generation · MWh/year per cell</p><ul><li><span class="legend-swatch" aria-hidden="true" style="background:#F1EEF6;opacity:0.8"></span>0–10.1</li><li><span class="legend-swatch" aria-hidden="true" style="background:#BDC9E1;opacity:0.8"></span>10.1–37.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#74A9CF;opacity:0.8"></span>37.3–63.7</li><li><span class="legend-swatch" aria-hidden="true" style="background:#2B8CBE;opacity:0.8"></span>63.7–171.3</li><li><span class="legend-swatch" aria-hidden="true" style="background:#045A8D;opacity:0.8"></span>&gt;171.3</li></ul></div><figcaption>White crosses show the twelve hubs selected with revised demand profiles. Red points mark mismatch cells and lines show assignments. Blue shading gives current annual PV generation for context. The model serves 514 of 2,355 eligible cells. <a href="assets/energy-community-ppt.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Hourly profiles, mismatch calculation and service parameters</summary>
+    <div class="detail-body">
+      <h3>Constructing hourly demand</h3>
+      <p>Residential demand uses an E1B profile. CBS industry electricity statistics split business demand between a daytime E2A profile and an E3A approximation. The latter reduces E2A demand in model hours 08–16 by 40% and redistributes the removed amount across the other hours, preserving the daily total. It is an assumed flatter load shape, not a measured local E3A profile.</p>
+      <figure class="energy-figure detail-figure"><a href="assets/energy-community-profiles-ppt.png" aria-label="Open full-size figure: Four seasonal PV and demand profiles for selected cell 2250, with midday and evening calculation windows"><img src="assets/energy-community-profiles-ppt.png" alt="Four seasonal PV and demand profiles for selected cell 2250, with midday and evening calculation windows" width="3268" height="2127" loading="lazy"></a><figcaption>Seasonal mean PV and modelled demand profiles for cell 2250 in Aalsmeer. Shaded windows mark midday surplus and later deficit. Each curve averages a seven-day seasonal period in the archived model hours. <a href="assets/energy-community-profiles-ppt.png">View full-size figure</a></figcaption></figure>
+      <div class="table-wrap"><table>
+        <caption>Representative periods and mismatch calculation</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Definition and use</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Representative weeks</th><td>Seven days per season: 17–23 March, 18–24 June, 19–25 September and 18–24 December, from PVGIS profiles scaled to estimated PV capacity.</td></tr>
+          <tr><th scope="row">Seasonal demand factors</th><td>Spring 1.08, summer 1.00, autumn 1.15 and winter 1.30, applied to the base load profiles. These retain the original model’s assumed seasonal scaling.</td></tr>
+          <tr><th scope="row">Potential daily shift</th><td>B = min(U, V), where U is mean daily surplus in model hours 10–15 and V is mean daily deficit in hours 17–22. This takes the smaller of the two means, not the mean of daily minima.</td></tr>
+          <tr><th scope="row">Recurrence</th><td>An active day has ≥10 kWh of positive PV surplus summed across all hours. An active season has ≥4 active days out of 7.</td></tr>
+          <tr><th scope="row">Cell weight</th><td>Sum B × active-day share across the four seasons. In the presentation’s summer example, U ≈1,532 kWh and V ≈654 kWh; with 7/7 active days, that season contributes ≈654.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Selecting and matching hubs</h3>
+      <p>The thresholds below are study-defined screening and service assumptions. They have not been calibrated to observed battery operation.</p>
+      <div class="table-wrap"><table>
+        <caption>Community model settings</caption>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Setting and purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Demand cells</th><td>Annual demand &gt;10 MWh, PV capacity ≥50 kWp, positive mismatch weight and ≥2 active seasons. These screens retain cells with a nontrivial, recurring modelled opportunity.</td></tr>
+          <tr><th scope="row">Hub candidates</th><td>A subset of demand cells active in ≥3 seasons, favouring a more persistent local role.</td></tr>
+          <tr><th scope="row">Service distance</th><td>Great-circle distance ≤1,500 m, calculated with Haversine. This defines a local catchment, not an electrical connection limit.</td></tr>
+          <tr><th scope="row">Curve similarity</th><td>Cosine similarity ≥0.95 between normalised 96-value vectors: 24 mean hourly PV-minus-demand values for each of four seasons.</td></tr>
+          <tr><th scope="row">Seasonal matching</th><td>At least two shared active seasons. The shared-season fraction is shared active seasons divided by the demand cell’s active seasons.</td></tr>
+          <tr><th scope="row">Hub count and search</th><td>Tested K = 4–20; display K = 12 as an illustrative budget. Greedy selection adds the candidate producing the largest additional service score.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="equation">qᵢⱼ = curve similarity × shared-season fraction, or 0 if any service rule fails<br>Maximise Σᵢ wᵢ maxⱼ∈S qᵢⱼ, with |S| = 12</p>
+      <p>Each demand cell contributes through its best eligible selected hub. The reported 58.0% is the resulting service score divided by total mismatch weight. It measures the optimisation objective, not electricity delivered by operating batteries.</p>
+      <figure class="energy-figure detail-figure"><a href="assets/energy-community-budget.svg" aria-label="Open full-size figure: Community mismatch-weight capture as the number of hubs increases from four to twenty"><img src="assets/energy-community-budget.svg" alt="Community mismatch-weight capture as the number of hubs increases from four to twenty" width="650" height="443" loading="lazy"></a><figcaption>Increasing the community hub budget increases mismatch-weight capture. K = 12 is the displayed planning scenario; this curve does not establish an economically optimal hub count. <a href="assets/energy-community-budget.svg">View full-size figure</a></figcaption></figure>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="discussion" aria-labelledby="discussion-heading">
+  <h2 id="discussion-heading">What the comparisons show</h2>
+  <p>The study makes the location choices implied by its planning assumptions visible. Regional selections change as PV growth changes, while community selections depend on the shape and recurrence of daily mismatch. Two of the six regional hubs persist across all 80 tested weighting combinations. Replacing the business-demand profiles retains six of the twelve community hubs. These sensitivities identify assumptions that need testing with local measurements before the layouts inform investment decisions.</p>
+  <details>
+    <summary>Controlled comparison, sensitivity and remaining limits</summary>
+    <div class="detail-body">
+      <div class="table-wrap"><table>
+        <caption>What each comparison can establish</caption>
+        <thead><tr><th scope="col">Comparison</th><th scope="col">Result and interpretation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Regional K6 / community K12</th><td>No shared cells. This is a descriptive difference across two model specifications; it does not isolate the effect of temporal resolution.</td></tr>
+          <tr><th scope="row">Annual / daily weights within community MCLP</th><td>Keep demand cells, candidates, matching rules and K12 fixed. The layouts share 3/12 hubs and capture 40.3% versus 58.0% when both are scored using daily mismatch. The daily-weighted model optimises that same score, so its higher value is expected.</td></tr>
+          <tr><th scope="row">Business-demand profiles</th><td>Replacing generic E2A with the E2A/E3A split retains 6/12 community hubs, showing sensitivity to demand shape.</td></tr>
+          <tr><th scope="row">Regional coefficients</th><td>Two of six reference hubs persist in all 80 tested combinations. This is stability within the tested parameter range, not independent validation of those sites.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Further work needs measured load profiles, a manual review of image predictions, network constraints and battery sizing and dispatch with losses and costs. Residential PV allocation, the E3A approximation and growth multipliers also need independent checks. The community map above uses revised current-demand profiles. Earlier future-community runs used a different profile version, which limits their comparability.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content project-status-note" id="presentation" aria-labelledby="presentation-heading">
+  <h2 id="presentation-heading">Presentation and manuscript</h2>
+  <p><em>Energy Gap</em>, presented at SIGraDi 2026 on 18 November 2026. Full paper accepted. Proceedings publication details are pending.</p>
+  <details id="reproduction">
+    <summary>Computational reproducibility</summary>
+    <div class="detail-body">
+      <p>Rerunning the regional siting workflow from the final energy grid matched all 16 reference tables, including the weight sensitivity outputs. The revised community workflow matched 22 tables and passed 15 additional checks, recovering the twelve hubs and the 58.0% quality-adjusted score.</p>
+      <p>A fresh Python 3.12 checkout also ran the archived baseline, regional and community siting, image-response postprocessing and generation of intraday figure data. The archived responses support the postprocessing check. Model training, fresh image inference and the full upstream PV allocation were outside the rerun scope.</p>
+    </div>
+  </details>
+</section>
+<nav class="end-nav" aria-label="Project navigation"><a href="index.html#research">← All research</a><a href="hong-kong.html">Next: Subjective experiences of public space →</a></nav></main>
+<footer class="footer"><span>© 2026 Siyuan Sheng</span><span class="draft-label">Research portfolio · Updated November 2026</span></footer></div></body></html>

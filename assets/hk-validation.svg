@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="t d">
+<title id="t">Predictive value of visiting context for public-space experiences</title>
+<desc id="d">Saved five-fold validation results. Four of five outcomes show positive log-loss improvement with intervals above zero in both participant and place splits. Relaxation does not.</desc>
+<rect width="1000" height="550" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#20323c">
+<text x="25" y="33" font-size="22" font-weight="600">Predictive value of visiting context</text>
+<text x="25" y="62" font-size="14" fill="#5c6870">Improvement beyond space type · saved internal validation</text>
+<line x1="370.4" x2="370.4" y1="135" y2="435" stroke="#91a8a5" stroke-dasharray="5 5"/>
+<text x="370.4" y="462" font-size="13" text-anchor="middle">0.00</text>
+<line x1="508.40000000000003" x2="508.40000000000003" y1="135" y2="435" stroke="#e4e9e8" stroke-dasharray="0"/>
+<text x="508.40000000000003" y="462" font-size="13" text-anchor="middle">0.01</text>
+<line x1="646.4" x2="646.4" y1="135" y2="435" stroke="#e4e9e8" stroke-dasharray="0"/>
+<text x="646.4" y="462" font-size="13" text-anchor="middle">0.02</text>
+<line x1="784.4" x2="784.4" y1="135" y2="435" stroke="#e4e9e8" stroke-dasharray="0"/>
+<text x="784.4" y="462" font-size="13" text-anchor="middle">0.03</text>
+<line x1="922.4" x2="922.4" y1="135" y2="435" stroke="#e4e9e8" stroke-dasharray="0"/>
+<text x="922.4" y="462" font-size="13" text-anchor="middle">0.04</text>
+<circle cx="285" cy="100" r="5" fill="#266f69"/>
+<text x="299" y="105" font-size="13">Participant holdout</text>
+<line x1="288.77459037058736" x2="428.79887504661997" y1="165" y2="165" stroke="#266f69" stroke-width="2.4"/>
+<line x1="288.77459037058736" x2="288.77459037058736" y1="160" y2="170" stroke="#266f69" stroke-width="2"/>
+<line x1="428.79887504661997" x2="428.79887504661997" y1="160" y2="170" stroke="#266f69" stroke-width="2"/>
+<circle cx="358.2124269330377" cy="165" r="5.5" fill="#266f69"/>
+<text x="240" y="176" text-anchor="end" font-size="16">Relaxation &amp; comfort</text>
+<line x1="419.85995947879496" x2="638.403940202064" y1="222" y2="222" stroke="#266f69" stroke-width="2.4"/>
+<line x1="419.85995947879496" x2="419.85995947879496" y1="217" y2="227" stroke="#266f69" stroke-width="2"/>
+<line x1="638.403940202064" x2="638.403940202064" y1="217" y2="227" stroke="#266f69" stroke-width="2"/>
+<circle cx="530.9308845809805" cy="222" r="5.5" fill="#266f69"/>
+<text x="240" y="233" text-anchor="end" font-size="16">Feeling safe</text>
+<line x1="463.2534040536575" x2="715.8596077148693" y1="279" y2="279" stroke="#266f69" stroke-width="2.4"/>
+<line x1="463.2534040536575" x2="463.2534040536575" y1="274" y2="284" stroke="#266f69" stroke-width="2"/>
+<line x1="715.8596077148693" x2="715.8596077148693" y1="274" y2="284" stroke="#266f69" stroke-width="2"/>
+<circle cx="589.3886845833143" cy="279" r="5.5" fill="#266f69"/>
+<text x="240" y="290" text-anchor="end" font-size="16">Being oneself</text>
+<line x1="423.75122999781604" x2="630.8298906270714" y1="336" y2="336" stroke="#266f69" stroke-width="2.4"/>
+<line x1="423.75122999781604" x2="423.75122999781604" y1="331" y2="341" stroke="#266f69" stroke-width="2"/>
+<line x1="630.8298906270714" x2="630.8298906270714" y1="331" y2="341" stroke="#266f69" stroke-width="2"/>
+<circle cx="525.460286334483" cy="336" r="5.5" fill="#266f69"/>
+<text x="240" y="347" text-anchor="end" font-size="16">Escape from routine</text>
+<line x1="595.699221090123" x2="871.9526796338021" y1="393" y2="393" stroke="#266f69" stroke-width="2.4"/>
+<line x1="595.699221090123" x2="595.699221090123" y1="388" y2="398" stroke="#266f69" stroke-width="2"/>
+<line x1="871.9526796338021" x2="871.9526796338021" y1="388" y2="398" stroke="#266f69" stroke-width="2"/>
+<circle cx="727.900288078499" cy="393" r="5.5" fill="#266f69"/>
+<text x="240" y="404" text-anchor="end" font-size="16">Enjoyment</text>
+<circle cx="595" cy="100" r="5" fill="#64799c"/>
+<text x="609" y="105" font-size="13">Place holdout (1 km cells)</text>
+<line x1="322.0863145208156" x2="463.67437967085505" y1="178" y2="178" stroke="#64799c" stroke-width="2.4"/>
+<line x1="322.0863145208156" x2="322.0863145208156" y1="173" y2="183" stroke="#64799c" stroke-width="2"/>
+<line x1="463.67437967085505" x2="463.67437967085505" y1="173" y2="183" stroke="#64799c" stroke-width="2"/>
+<circle cx="390.1385367590276" cy="178" r="5.5" fill="#64799c"/>
+<line x1="417.02121939361416" x2="629.5127926641127" y1="235" y2="235" stroke="#64799c" stroke-width="2.4"/>
+<line x1="417.02121939361416" x2="417.02121939361416" y1="230" y2="240" stroke="#64799c" stroke-width="2"/>
+<line x1="629.5127926641127" x2="629.5127926641127" y1="230" y2="240" stroke="#64799c" stroke-width="2"/>
+<circle cx="527.7578972191502" cy="235" r="5.5" fill="#64799c"/>
+<line x1="457.7425601998406" x2="670.5036055901543" y1="292" y2="292" stroke="#64799c" stroke-width="2.4"/>
+<line x1="457.7425601998406" x2="457.7425601998406" y1="287" y2="297" stroke="#64799c" stroke-width="2"/>
+<line x1="670.5036055901543" x2="670.5036055901543" y1="287" y2="297" stroke="#64799c" stroke-width="2"/>
+<circle cx="562.7662043523785" cy="292" r="5.5" fill="#64799c"/>
+<line x1="446.73007601507334" x2="635.33582037291" y1="349" y2="349" stroke="#64799c" stroke-width="2.4"/>
+<line x1="446.73007601507334" x2="446.73007601507334" y1="344" y2="354" stroke="#64799c" stroke-width="2"/>
+<line x1="635.33582037291" x2="635.33582037291" y1="344" y2="354" stroke="#64799c" stroke-width="2"/>
+<circle cx="539.9378688861418" cy="349" r="5.5" fill="#64799c"/>
+<line x1="631.4477061646343" x2="920.5234024824551" y1="406" y2="406" stroke="#64799c" stroke-width="2.4"/>
+<line x1="631.4477061646343" x2="631.4477061646343" y1="401" y2="411" stroke="#64799c" stroke-width="2"/>
+<line x1="920.5234024824551" x2="920.5234024824551" y1="401" y2="411" stroke="#64799c" stroke-width="2"/>
+<circle cx="773.7227779153018" cy="406" r="5.5" fill="#64799c"/>
+<text x="605" y="492" text-anchor="middle" font-size="14">Held-out log-loss improvement (positive = lower error)</text>
+<text x="25" y="532" font-size="12" fill="#5c6870">3,087 reports · 2,489 participants · intervals conditional on saved out-of-fold predictions</text>
+</g></svg>

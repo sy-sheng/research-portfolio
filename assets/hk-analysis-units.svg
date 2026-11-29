@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 245" role="img" aria-labelledby="title desc">
+<title id="title">Three distinct questions and levels of analysis</title><desc id="desc">Place evaluation compares positive and negative nominations. Specific experiences use eligible positive-place reports. Personal wellbeing uses one record per respondent. Models and eligible samples differ across these questions.</desc>
+<rect width="1040" height="245" fill="white"/><g font-family="Arial,Helvetica,sans-serif">
+<g stroke="#d2d9dc"><path d="M16 24 H320"/><path d="M368 24 H672"/><path d="M720 24 H1024"/></g>
+<g fill="#222" font-size="23" font-weight="600"><text x="16" y="65">Place evaluation</text><text x="368" y="65">Specific experiences</text><text x="720" y="65">Personal wellbeing</text></g>
+<g fill="#555" font-size="18"><text x="16" y="105">Positive / negative nomination</text><text x="16" y="134">Comparisons within respondents</text><text x="368" y="105">Selected experience indicators</text><text x="368" y="134">Eligible positive-place reports</text><text x="720" y="105">Satisfaction, happiness, anxiety</text><text x="720" y="134">One observation per person</text></g>
+<g fill="#2c4f7c" font-size="17"><text x="16" y="175">Conditional logistic models</text><text x="368" y="175">Logistic models + grouped prediction</text><text x="720" y="175">Person-level ordinal models</text></g>
+<text x="16" y="225" fill="#666" font-size="17">Shared questionnaire · different outcomes, units and eligible samples</text></g></svg>

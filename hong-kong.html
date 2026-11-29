@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Environmental associations, visiting patterns and reported-experience coverage in Hong Kong."><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light"><title>Subjective experiences of public space — Siyuan Sheng</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=41adc9763a"><link rel="stylesheet" href="assets/hong-kong.css?v=f4a0c35bbd"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="site-header"><a class="brand" href="index.html">Siyuan Sheng</a><nav aria-label="Main navigation"><a href="index.html#research">Research</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a></nav></header>
+<main id="main" class="hk-page"><a class="breadcrumb" href="index.html#research">← Selected research</a><header class="project-head"><div class="eyebrow">Hong Kong</div><h1>Subjective experiences of public space</h1><p class="lede">Environmental conditions, visiting habits and personal characteristics in evaluations of nominated public spaces.</p></header><dl class="project-meta"><div><dt>Contribution</dt><dd>Data integration and statistical analysis · Collaboration with Chen Feng, HKU</dd></div><div><dt>Status</dt><dd>Collaborative research · In progress</dd></div><div><dt>Methods</dt><dd>GIS · Logistic models · Clustered inference · Grouped prediction</dd></div></dl><nav class="energy-nav" aria-label="Project sections">
+  <a href="#data">Survey</a><a href="#environment">Spatial models</a><a href="#amenities">Joint findings</a><a href="#personal">Personal characteristics</a><a href="#next">Ongoing work</a><a href="#additional">Earlier analyses</a>
+</nav>
+<section class="content" id="data" aria-labelledby="data-heading">
+  <h2 id="data-heading">Public-space evaluations in a map-based survey</h2>
+  <p>An HKU survey records 4,409 place reports from 2,617 people, linking nominated locations to evaluations and usual visits. The current analysis brings environmental conditions, place use and personal characteristics into one model of positive versus negative nomination. Earlier work on specific experiences is retained separately below. GIS joins connect the existing survey to land cover, population density and nearby amenities. The contribution shown here is GIS data integration and statistical analysis of the existing survey.</p>
+  <figure class="energy-figure"><a href="assets/hk-nominated-places.png" aria-label="Open full-size figure: Map of 3,255 positive and 1,154 negative public-space nominations"><img src="assets/hk-nominated-places.png" alt="Map of 3,255 positive and 1,154 negative public-space nominations" width="2200" height="1520" loading="lazy"></a><figcaption>Places nominated in the 2025–26 HKU map survey. Each point is one place report. Repeat nominations at the same location are retained. <a href="assets/hk-nominated-places.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Sample definitions, spatial measurements and questionnaire coding</summary>
+    <div class="detail-body">
+      <figure class="energy-figure"><a href="assets/hk-analysis-units.svg" aria-label="Open full-size figure: Three distinct questions: place evaluation, specific experiences and person-level wellbeing"><img src="assets/hk-analysis-units.svg" alt="Three distinct questions: place evaluation, specific experiences and person-level wellbeing" width="1040" height="245" loading="lazy"></a><figcaption>Three outcomes from the same questionnaire. Their observation units and eligible samples determine the model used. <a href="assets/hk-analysis-units.svg">View full-size figure</a></figcaption></figure>
+      <div class="table-wrap"><table>
+        <caption>Samples used on this page</caption>
+        <thead><tr><th scope="col">Analysis</th><th scope="col">Unit and sample</th><th scope="col">Eligibility</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Spatial model comparison</th><td>4,374 reports from 2,574 people in the mixed model. 2,519 reports from 1,083 people in the conditional model.</td><td>The conditional fit compares places within people who made both positive and negative nominations.</td></tr>
+          <tr><th scope="row">Full joint model</th><td>4,374 reports from 2,574 people.</td><td>Eligible reports with environmental measures, visiting context and respondent characteristics.</td></tr>
+          <tr><th scope="row">Specific experiences</th><td>3,087 positive reports; 2,489 people.</td><td>Hong Kong residents, nine predefined space types, completed place questions and home-to-place distance ≤50 km.</td></tr>
+          <tr><th scope="row">Reported coverage</th><td>The same 2,489 people, counted once per experience and threshold.</td><td>At least one eligible positive nomination; people with only positive nominations remain eligible.</td></tr>
+        </tbody>
+      </table></div>
+      <p>ESA WorldCover supplies tree and grass proportions and water presence within 50 m of each place. Census-based residential density uses a 250 m neighbourhood. Distance is the straight-line home-to-place measure in the source analysis. These measurements describe the place and its surroundings at different scales. WorldCover and census inputs describe 2021 conditions, while the survey reports were collected in 2025–2026.</p>
+      <p>Positive nominations were required and negative nominations optional; additional positive nominations included a visit-frequency prompt. The nominated places are therefore a selected sample. An unchecked experience is coded zero only for a completed experience list. Missing responses remain missing. Frequency and duration are categorical reports of usual use, while time slots and seasons are multiple selections without observed visit timestamps.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="environment" aria-labelledby="environment-heading">
+  <h2 id="environment-heading">Comparing places within and across respondents</h2>
+  <p>The environmental baseline compares a model using all eligible respondents with one comparing positive and negative places nominated by the same person. Both estimate lower odds of a negative nomination around trees, grass and water, and higher odds at denser sites and farther from home. Their agreement concerns the direction of these baseline associations. Different eligible samples and respondent controls mean the two fits are not interchangeable.</p>
+  <figure class="energy-figure"><a href="assets/hk-spatial-comparison.png" aria-label="Open full-size figure: Odds ratios from mixed-effects and within-respondent environmental models"><img src="assets/hk-spatial-comparison.png" alt="Odds ratios from mixed-effects and within-respondent environmental models" width="2051" height="568" loading="lazy"></a><figcaption>Original comparison from the interview deck. The two baseline models use 4,374 mixed-effects reports and 2,519 conditional reports. Odds ratios above 1 indicate higher odds of a negative nomination. <a href="assets/hk-spatial-comparison.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Respondent controls and spatial model settings</summary>
+    <div class="detail-body">
+      <p>The mixed model uses 4,374 reports from 2,574 people and includes a normally distributed respondent intercept. Its estimated standard deviation was zero in the current fits; measured personal characteristics can still enter as predictors. The conditional model uses 2,519 reports from 1,083 people who nominated both positive and negative places. Conditioning on each person’s number of negative nominations removes a respondent-specific intercept.</p>
+      <p>Negative nomination is coded 1. Predictors include tree and grass proportions, water presence, residential density and log(1 + home-to-place distance). Both fits use a Gaussian spatial basis with 300 centres, a 400 m range and spatial prior standard deviation 1. The displayed intervals are conditional on these settings. Model and sample differences both contribute to differences between the estimates.</p>
+      <p>This comparison uses the November analysis shown in the interview presentation. Earlier fits used different eligible samples and diagnostics. Those outputs remain archived separately and are not used to validate the current joint model.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="content" id="amenities" aria-labelledby="amenities-heading">
+  <h2 id="amenities-heading">Place evaluation in the joint model</h2>
+  <p>The full spatial mixed-effects model combines 45 predictors for 4,374 reports from 2,574 people. Environmental measures, visiting habits and personal characteristics enter together. Short stays are associated with negative reports, while weekly visits, preference match and selecting “enjoying scenery” are associated with positive reports. Several environmental estimates become less certain after this joint adjustment.</p>
+  <figure class="energy-figure"><a href="assets/hk-joint-selected-white.png" aria-label="Open full-size figure: Selected contrasts from the full joint model in the interview presentation"><img src="assets/hk-joint-selected-white.png" alt="Selected contrasts from the full joint model in the interview presentation" width="2120" height="744" loading="lazy"></a><figcaption>Original chart from interview slide 36. Negative nomination is the outcome. All 45 predictors enter the model together; pointwise 95% intervals are conditional on the fitted settings. <a href="assets/hk-joint-selected-white.png">View full-size figure</a></figcaption></figure>
+  <p class="source-note">Current analysis: 3,228 positive and 1,146 negative reports. Figures follow the interview presentation, slides 36–40, and the 26 November effect assessment. The outcome is negative nomination (1) versus positive nomination (0).</p>
+  <details>
+    <summary>Full place-use results and model specification</summary>
+    <div class="detail-body">
+      <figure class="energy-figure"><a href="assets/hk-joint-use-white.png" aria-label="Open full-size figure: All thirteen place-type and use contrasts in the full joint model"><img src="assets/hk-joint-use-white.png" alt="All thirteen place-type and use contrasts in the full joint model" width="2120" height="744" loading="lazy"></a><figcaption>Original chart from interview slide 38. Each row states its category comparison. Frequency, duration and activities were reported alongside place evaluation. <a href="assets/hk-joint-use-white.png">View full-size figure</a></figcaption></figure>
+      <p>All 13 place-type and use terms belong to the same joint model. The model also includes 11 environmental and distance terms and 21 personal-characteristic terms. It retains the Gaussian spatial basis with 300 centres, a 400 m range and spatial prior standard deviation 1. The respondent-intercept SD is estimated at zero in the current fit.</p>
+      <p>Odds ratios refer to the category comparison printed in each row. They are not probability ratios. The intervals are approximate pointwise 95% intervals conditional on the fitted variance and spatial settings. Alternate clustered intervals are supplied as a sensitivity check. A one-standard-deviation comparison checks the influence of scale, without establishing an importance ranking.</p>
+      <p>Visiting habits and evaluations were reported together. Repeat visits may reflect an existing preference; a short stay may follow an unpleasant experience. The analysis does not identify their temporal order. Reversing positive and negative coding would invert these odds ratios, not create an independent subgroup analysis.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="joint-environment" aria-labelledby="joint-environment-heading">
+  <h2 id="joint-environment-heading">Environmental associations after joint adjustment</h2>
+  <p>Home distance retains an association with negative nomination, while the tree-cover, grass and water intervals span an odds ratio of 1. Moving from 0.53 to 6.78 km from home corresponds to an odds ratio of 1.84 (1.49–2.28). Nearby restaurant and tennis estimates remain tentative after correction across the 45 tested terms. These are associations in nominated places, with comparison units stated explicitly.</p>
+  <figure class="energy-figure"><a href="assets/hk-joint-environment-white.png" aria-label="Open full-size figure: All eleven environmental and distance contrasts in the full joint model"><img src="assets/hk-joint-environment-white.png" alt="All eleven environmental and distance contrasts in the full joint model" width="2120" height="744" loading="lazy"></a><figcaption>Original chart from interview slide 37. Continuous predictors use observed interquartile contrasts, except starred zero-IQR variables with stated units. Facility counts use 500 m straight-line buffers. <a href="assets/hk-joint-environment-white.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Contrast units, facility data and uncertainty</summary>
+    <div class="detail-body">
+      <p>Continuous predictors use the sample’s 25th-to-75th percentiles. Grass, sports grounds and tennis have zero interquartile ranges, so their charts retain explicit 10-percentage-point or zero-to-one contrasts. Rescaling a coefficient changes its reported comparison, not its p-value or q-value.</p>
+      <p>Restaurant counts from 35 to 222 within 500 m correspond to OR 1.41 (1.08–1.83); tennis venues from zero to one correspond to 0.72 (0.53–0.99). BH-adjusted q-values across all 45 terms are 0.051 and 0.148. The five-amenity block test gives p = 0.069; within that five-term correction family the tennis q-value is 0.192. The correction family matters when interpreting exploratory evidence.</p>
+      <p>Five amenity counts extend the original 40 predictors: sports grounds, tennis venues, pool complexes, sports centres and Circle K stores. Counts use log₂(1 + count) within 500 m straight-line buffers. Facility lists and store snapshots postdate the survey. Checks vary buffer size and presence/absence coding, but the present measures still omit walking routes, entrances, opening times and actual use.</p>
+      <p>Population density is included; building intensity is not. A wide interval such as sports grounds at 0.65–1.68 leaves meaningful associations unresolved. It does not establish the absence of a relationship.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="personal" aria-labelledby="personal-heading">
+  <h2 id="personal-heading">Variation across respondents</h2>
+  <p>Personal characteristics are estimated alongside place and use measures. Women have lower estimated odds of a negative nomination than men (0.74, 0.60–0.92). Some income and education contrasts point in the other direction, with weaker evidence after multiple-comparison adjustment. Many age, household and employment estimates remain imprecise. These coefficients describe reported evaluations; they do not rank groups by public-space need.</p>
+  <figure class="energy-figure"><a href="assets/hk-joint-person-white.png" aria-label="Open full-size figure: Ten age, income, gender and education contrasts"><img src="assets/hk-joint-person-white.png" alt="Ten age, income, gender and education contrasts" width="2120" height="744" loading="lazy"></a><figcaption>Original chart from interview slide 39. These estimates belong to the same full joint model, with the reference categories shown in each row. <a href="assets/hk-joint-person-white.png">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Household, residence and employment results</summary>
+    <div class="detail-body">
+      <figure class="energy-figure"><a href="assets/hk-joint-household-white.png" aria-label="Open full-size figure: Eleven household, residence and employment contrasts"><img src="assets/hk-joint-household-white.png" alt="Eleven household, residence and employment contrasts" width="2120" height="744" loading="lazy"></a><figcaption>Original chart from interview slide 40. Employment is a multiple-selection question; each term compares selection with non-selection. <a href="assets/hk-joint-household-white.png">View full-size figure</a></figcaption></figure>
+      <p>The two charts retain all 21 personal-characteristic terms from the full model. Employment answers allow multiple selections, so each coefficient compares selecting an option with not selecting it. The conditional model cannot estimate these person-level main effects because they do not vary across a person’s reports.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content project-status-note" id="next" aria-labelledby="next-heading">
+  <h2 id="next-heading">Current interpretation and ongoing work</h2>
+  <p>The joint analysis places use alongside environmental context. Short stays and scenery activities remain among the larger associations on a one-standard-deviation log-odds scale (0.827 and −0.806). This is a descriptive comparison, not a reliable causal ranking. Validation across people and spatial areas remains to be done for this joint nomination model.</p>
+  <p>The next stage follows three directions from the recent discussion: distinguish population density from building intensity, such as floor-space index; resolve pedestrian-network topology before measuring walking access to local services; and refine activities and visit purpose before examining differences across user groups. Heat, noise and pollution may add useful context where reliable data are available. These are proposed extensions, not completed findings.</p>
+</section>
+
+<section class="content" id="additional" aria-label="Earlier experience analyses">
+  <details>
+    <summary>Earlier analyses — specific experiences, prediction and reported coverage</summary>
+    <div class="detail-body">
+      <p>This branch uses a different outcome and sample: five specific experiences within 3,087 positive reports from 2,489 people. Its grouped prediction checks do not validate the current joint positive/negative nomination model. These earlier analyses are retained here as supporting work.</p>
+<section class="content" id="visits" aria-labelledby="visits-heading">
+  <h3 id="visits-heading">Frequency and length of stay relate to different experiences</h3>
+  <p>Visiting patterns distinguish experiences that a general place evaluation can obscure. In the adjusted models, at-least-weekly visits are associated with a 7.4 percentage-point higher probability of reporting safety than monthly visits. Stays in the one-to-two-hour or longer categories are associated with being oneself, escaping routine and enjoyment, compared with the 30–60-minute category. The figure retains all five selected experiences, including relaxation, for which these contrasts remain uncertain.</p>
+  <figure class="energy-figure"><a href="assets/hk-frequency-duration.svg" aria-label="Open full-size figure: Adjusted probability differences for five experiences by weekly visiting and longer stays"><img src="assets/hk-frequency-duration.svg" alt="Adjusted probability differences for five experiences by weekly visiting and longer stays" width="778" height="346" loading="lazy"></a><figcaption>Model-standardised differences in experience-reporting probability, with pointwise 95% intervals. All five selected experiences appear in both panels. These estimates average over the observed covariates of 3,087 eligible reports. <a href="assets/hk-frequency-duration.svg">View full-size figure</a></figcaption></figure>
+  <p class="source-note">This analysis uses 3,087 positive reports from 2,489 people. It asks about five specific experiences and uses different visit-category comparisons from the positive/negative nomination model above.</p>
+  <details>
+    <summary>Experience models, category references and uncertainty</summary>
+    <div class="detail-body">
+      <p>Separate binomial logistic models estimate each of five experience indicators: relaxation, safety, being oneself, escape from routine and enjoyment. The primary visit model includes demographic background, distance, preference match, space type and the visiting variables below. An additional specification includes seven activity indicators.</p>
+      <div class="table-wrap"><table>
+        <caption>Primary model and reported contrasts</caption>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Specification</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Frequency</th><td>Six original categories grouped as at least weekly, once or several times monthly, and several times yearly. The monthly group is the reference.</td></tr>
+          <tr><th scope="row">Length of stay</th><td>Five original categories grouped as under 30 minutes, 30–60 minutes, and one to two hours or longer. The middle category is the reference.</td></tr>
+          <tr><th scope="row">Other controls</th><td>Age, gender, education, income, log(1 + distance), preference match, nine space types, companions, travel mode, six time-slot indicators and four season indicators.</td></tr>
+          <tr><th scope="row">Dependence</th><td>Two-way cluster-robust covariance by participant and 500 m place grid (CR1), with participant-only and 1 km-grid sensitivity checks.</td></tr>
+          <tr><th scope="row">Probability contrasts</th><td>Change one category while retaining observed covariates, predict each report and average across reports. Pointwise 95% delta-method intervals use the original clustered covariance.</td></tr>
+          <tr><th scope="row">Multiple comparisons</th><td>Six blocks × five outcomes form 30 exploratory Wald tests, with BH and BY corrections. Focal coefficients have a separate correction family; the plotted probability intervals are pointwise.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The categories are also tested in their original six-frequency and five-duration forms. Geographic adjustment makes some contrasts less certain, including longer stays and escape from routine. These cross-sectional associations describe nominated places; visiting more often or staying longer has not been shown here to cause an experience or a wellbeing gain.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="prediction" aria-labelledby="prediction-heading">
+  <h3 id="prediction-heading">Predictive value of visiting context</h3>
+  <p>Grouped prediction checks ask whether visiting information helps explain reports held out of model fitting. Adding the visit-context block to background, distance, preferences and space type improves held-out log loss for safety, being oneself, escape and enjoyment under both tested splits. Relaxation shows no clear improvement. This supports considering use alongside place type, while leaving open which parts of the visit-context block provide the additional information.</p>
+  <figure class="energy-figure"><a href="assets/hk-validation.svg" aria-label="Open full-size figure: Held-out log-loss improvement from adding visiting context for five experiences"><img src="assets/hk-validation.svg" alt="Held-out log-loss improvement from adding visiting context for five experiences" width="1000" height="550" loading="lazy"></a><figcaption>Increment from adding the visit-context block to background, distance, preferences and space type. The two colours show separate participant and 1 km-place splits; intervals condition on the saved out-of-fold predictions. <a href="assets/hk-validation.svg">View full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Prediction models, grouped folds and comparison limits</summary>
+    <div class="detail-body">
+      <div class="table-wrap"><table>
+        <caption>Internal predictive comparison</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Setting</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model sequence</th><td>Background + distance + preference → add space type → add frequency, duration, companions, travel, time slots and seasons → add activities. The figure compares the middle two stages.</td></tr>
+          <tr><th scope="row">Estimator</th><td>Ridge logistic regression with fixed penalty 1 and an unpenalised intercept. Standardisation uses training observations only.</td></tr>
+          <tr><th scope="row">Splits</th><td>Five folds by participant, and separately five folds by 1 km place grid. Models within each split use identical held-out reports.</td></tr>
+          <tr><th scope="row">Scores</th><td>Held-out log loss, Brier score and AUC. The plotted quantity is log loss before adding visit context minus log loss afterwards; positive values indicate improvement.</td></tr>
+          <tr><th scope="row">Intervals</th><td>Group-bootstrap intervals from fixed out-of-fold predictions. They do not include uncertainty from repeating the full training process.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The two splitting schemes address participant and place dependence separately. Participant-held-out reports may share places with training data, and place-held-out reports may share participants. A joint exclusion scheme and fixed-fold comparisons of individual visit blocks remain the next validation steps. The prediction baseline here is not the spatial environmental model above.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="coverage" aria-label="Additional descriptive analysis">
+  <details>
+  <summary>Additional analysis — experiences at regularly used places</summary>
+  <div class="detail-body">
+  <p>Reported coverage connects an experience and a visiting condition at the same nominated place, then counts each person once. Among the 2,489 eligible respondents, 85.7% report relaxation at a nominated place; 31.3% do so at an at-least-weekly place, and 18.7% at such a place with a stay in the 30–60-minute or longer categories. Keeping the denominator fixed makes the changing thresholds explicit and provides a descriptive view of regular use within this sample.</p>
+  <figure class="energy-figure"><a href="assets/hk-coverage.svg" aria-label="Open full-size figure: Person-level reported experience coverage under three visiting thresholds"><img src="assets/hk-coverage.svg" alt="Person-level reported experience coverage under three visiting thresholds" width="778" height="396" loading="lazy"></a><figcaption>Percentage of the same 2,489 respondents with at least one qualifying nominated place. Each experience and visiting condition must be reported at that same place; people are counted once per criterion. <a href="assets/hk-coverage.svg">View full-size figure</a></figcaption></figure>
+      <p class="equation">Person meets criterion = at least one eligible place with both the selected experience and the required visiting conditions<br>Reported coverage = people meeting criterion / 2,489</p>
+      <p>The experience and visiting conditions must coincide at one place. Multiple qualifying places do not increase a person's count. The displayed thresholds are any eligible nominated place, at least weekly, and at least weekly with a stay in the 30–60-minute or longer categories. For relaxation, the corresponding counts are 2,134, 778 and 465 people.</p>
+      <p>This measure summarises questionnaire reports. It does not observe how often an experience occurs during actual visits, and respondents without a qualifying nomination cannot be classified as lacking public-space provision. Nomination prompts, eligibility and threshold choices all affect the result.</p>
+      <p>Four broader person-level approaches were also explored: scenario-based cumulative nominated-place time, joint use patterns, a reported-quality proxy and experience coverage. Some show within-sample wellbeing associations, but they have not produced a consistent held-out improvement beyond the background baseline. They remain candidate measures for further testing.</p>
+    </div>
+  </details>
+</section>
+
+
+    </div>
+  </details>
+</section>
+<nav class="end-nav" aria-label="Project navigation"><a href="index.html#research">← All research</a><a href="library.html">Next: Public library access, choice and use →</a></nav></main>
+<footer class="footer"><span>© 2026 Siyuan Sheng</span><span class="draft-label">Research portfolio · Updated November 2026</span></footer></div></body></html>

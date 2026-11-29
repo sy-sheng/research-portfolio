@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Condominium price associations across floor areas, with nonlinear models and checks on local comparison samples."><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light"><title>Dwelling size, rail access and housing prices in Tokyo — Siyuan Sheng</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=41adc9763a"><link rel="stylesheet" href="assets/housing.css?v=644b8ce23b"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="site-header"><a class="brand" href="index.html">Siyuan Sheng</a><nav aria-label="Main navigation"><a href="index.html#research">Research</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a></nav></header>
+<main id="main" class="housing-page"><a class="breadcrumb" href="index.html#additional-research">← Mapping &amp; exploratory studies</a><header class="project-head"><div class="eyebrow">Tokyo</div><h1>Dwelling size, rail access and housing prices</h1><p class="lede">Do sale prices vary with station access in the same way for smaller and larger condominiums?</p></header><dl class="project-meta"><div><dt>Contribution</dt><dd>Data collection, preparation and statistical analysis</dd></div><div><dt>Status</dt><dd>Exploratory study<br>Preliminary findings</dd></div><div><dt>Methods</dt><dd>Python · Nonlinear hedonic regression · Local sample comparisons</dd></div></dl><section class="content" id="methods" aria-labelledby="methods-heading">
+  <h2 id="methods-heading">Comparing access within local housing markets</h2>
+  <p>Station access may enter the prices of smaller and larger homes differently. This study uses 113,278 disclosed condominium transactions across 322 Tokyo stations from 2013 to 2025. A nonlinear hedonic model compares floor areas within local station, year and layout groups, adjusting for building age and structure. The result is expressed as the fitted price change over the same three-to-eight-minute interval of reported station access.</p>
+  <details>
+    <summary>Data source, acquisition and model specification</summary>
+    <div class="detail-body">
+      <p>A Python downloader collected MLIT’s used-housing CSV exports, retaining reported nearest-station names and access minutes. The project preserves the ZIP archives and download manifest by ward and period. The current analysis uses a 2013–2025 subset of the resulting research dataset. These questionnaire-based disclosures do not include every sale.</p>
+      <p>Preparation derives price per m² from reported total price and floor area. The main analysis uses 0–12 reported station-access minutes and 10–150 m² homes, with local walking-time overlap between compact and other layouts. Unit prices are capped at the inherited 1st and 99th percentile bounds before taking logs.</p>
+      <p>The model uses a log-area spline with knots at 20, 30, 40, 55 and 70 m², interacting with walking-minute terms that change slope at four and eight minutes. Station × year × layout intercepts, station × year minute slopes, building age and structure controls provide local adjustment. The three-to-eight-minute comparison was fixed after earlier exploratory results had been examined. It is a reporting interval, not an established travel threshold. Likewise, 60 versus 25 m² and 100 versus 45 m² are selected contrasts, not independently defined household categories; 75 versus 45 and 100 versus 75 m² are also retained in the full test family. The model uses all eligible floor-area observations, not only those four values.</p>
+    </div>
+  </details>
+</section>
+
+<section class="content" id="results" aria-labelledby="results-heading">
+  <h2 id="results-heading">The estimated gradient differs within smaller homes</h2>
+  <p>The fitted price change from three to eight reported minutes is 0.0226 log points more negative at 60 m² than at 25 m². Both sizes fall within the small-home category used in a separate grouped analysis. This contrast is less certain after accounting for multiple comparisons, and the 100 versus 45 m² contrast is imprecise. The evidence supports further investigation of a size-dependent gradient, without establishing a general ranking across dwelling sizes.</p>
+  <figure class="housing-figure"><a href="assets/housing-comparisons.svg" aria-label="Open full-size figure: Differences in fitted log unit-price changes from three to eight reported station-access minutes"><img src="assets/housing-comparisons.svg" alt="Differences in fitted log unit-price changes from three to eight reported station-access minutes" width="850" height="504" loading="lazy"></a><figcaption>Differences in fitted log unit-price changes from three to eight reported minutes, with pointwise 95% station-clustered intervals. The 60–25 m² contrast is −0.0226 (95% CI −0.0384 to −0.0069; Holm p = 0.066 across 16 continuous-area comparisons). Grouped comparisons use separate local samples. <a href="assets/housing-comparisons.svg">View full-size figure</a></figcaption></figure>
+  <p class="source-note">The estimates describe conditional price associations in the observed market.</p>
+</section>
+
+<section class="content" id="validation" aria-labelledby="validation-heading">
+  <h2 id="validation-heading">How much depends on the comparison sample?</h2>
+  <p>A stricter local sample gives a similar 60 versus 25 m² estimate with a wider interval. Larger homes have much less overlap with smaller homes in the available station markets, and district controls weaken the medium-versus-small comparison. These checks help separate a possible size relationship from the limits of the observed samples.</p>
+  <details>
+    <summary>Sample support, sensitivity estimates and calculation checks</summary>
+    <div class="detail-body">
+      <p>Internal checks reproduced four archived specifications. Price per m², capping and log transformation were checked across the wider set of 179,057 retained records, before the main analysis restrictions. Selected fixed-effect and variance calculations were compared with an alternative implementation. Selection and linkage from the original MLIT exports have not yet been fully audited.</p>
+      <p>The plotted 95% intervals are pointwise. For the 60–25 m² contrast, the Holm-adjusted p-value across 16 continuous-area comparisons is 0.066. Under stricter local support, 28,871 transactions give an estimate of −0.0238 log points (95% CI −0.0571 to 0.0096). A paired comparison accounts for shared transactions and stations. Its interval for the change in the estimate spans −0.0286 to 0.0263 log points.</p>
+      <p>Adding district controls to the same medium–small sample moves the estimate from −0.0279 to −0.0169 log points, and the second interval includes zero. Each size pair uses its own overlap screen, based on shared walking-minute ranges within station–year groups.</p>
+      <figure class="housing-figure"><a href="assets/housing-support.svg" aria-label="Open full-size figure: Separate locally overlapping transaction samples for medium-small, large-small and large-medium housing comparisons"><img src="assets/housing-support.svg" alt="Separate locally overlapping transaction samples for medium-small, large-small and large-medium housing comparisons" width="936" height="490" loading="lazy"></a><figcaption>Transactions and stations available for each separate size-group comparison. Small: 10–60 m²; medium: &gt;60–85 m²; large: &gt;85–150 m². Each pair uses its own local overlap screen. The broader sample provides context and is not the main model sample. <a href="assets/housing-support.svg">View full-size figure</a></figcaption></figure>
+    </div>
+  </details>
+</section>
+
+<section class="content study-notes" aria-label="Other tests and status">
+  <details>
+    <summary>Other tests</summary>
+    <div class="detail-body">
+      <p>Exploratory work on station entrances, pedestrian connections, route-based services and rental listings identified additional measurement questions without establishing a stable pricing mechanism. These measures are excluded from the estimates above. Reported station-access minutes still require independent comparison with door-to-platform journeys. The manuscript remains unsubmitted.</p>
+    </div>
+  </details>
+</section>
+<nav class="end-nav" aria-label="Project navigation"><a href="index.html#research">← All research</a><a href="tokyo-laundry.html">Next: Laundry beyond the home →</a></nav></main>
+<footer class="footer"><span>© 2026 Siyuan Sheng</span><span class="draft-label">Research portfolio · Updated November 2026</span></footer></div></body></html>

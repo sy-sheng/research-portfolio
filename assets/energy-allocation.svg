@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" role="img" aria-labelledby="title desc">
+  <title id="title">Building annual PV generation and delivered-demand estimates</title>
+  <desc id="desc">Residential PV capacity is allocated using residential demand shares and multiplied by regional yield. Business PV totals are allocated using statistical and image-derived proxies and multiplied by business yield. Household and business delivery statistics are allocated and rescaled to obtain grid demand. All outputs join on grid cell IDs.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#7c8589"/></marker></defs>
+  <rect width="1040" height="490" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#292929">
+    <text x="16" y="32" font-size="23" font-weight="600">From source statistics to a shared energy grid</text>
+    <g font-size="14" fill="#666"><text x="16" y="77">INPUTS</text><text x="300" y="77">SPATIAL ALLOCATION</text><text x="660" y="77">CONVERSION</text><text x="870" y="77">CELL OUTPUT</text></g>
+    <g fill="#fafafa" stroke="#d9dedf"><rect x="16" y="94" width="238" height="80"/><rect x="300" y="94" width="314" height="80"/><rect x="660" y="94" width="164" height="80"/><rect x="870" y="94" width="154" height="80"/><rect x="16" y="208" width="238" height="80"/><rect x="300" y="208" width="314" height="80"/><rect x="660" y="208" width="164" height="80"/><rect x="870" y="208" width="154" height="80"/><rect x="16" y="322" width="238" height="80"/><rect x="300" y="322" width="524" height="80"/><rect x="870" y="322" width="154" height="80"/></g>
+    <g stroke="#7c8589" stroke-width="1.4" marker-end="url(#arrow)"><path d="M260 134 H290"/><path d="M620 134 H650"/><path d="M830 134 H860"/><path d="M260 248 H290"/><path d="M620 248 H650"/><path d="M830 248 H860"/><path d="M260 362 H290"/><path d="M830 362 H860"/></g>
+    <g font-size="17"><text x="30" y="124">Municipal residential</text><text x="30" y="150">PV capacity</text><text x="314" y="124">Share of residential</text><text x="314" y="150">grid-delivered demand</text><text x="674" y="124">× Residential</text><text x="674" y="150">regional yield</text><text x="884" y="124">Residential</text><text x="884" y="150">PV generation</text>
+    <text x="30" y="238">Official business</text><text x="30" y="264">PV totals</text><text x="314" y="238">Statistical PV distribution</text><text x="314" y="264">+ detection / texture proxies</text><text x="674" y="238">× Business</text><text x="674" y="264">regional yield</text><text x="884" y="238">Commercial</text><text x="884" y="264">PV generation</text>
+    <text x="30" y="352">Household and business</text><text x="30" y="378">electricity delivery</text><text x="314" y="352">Households: area overlap and household statistics</text><text x="314" y="378">Business: count weights; rescale to 2024 district totals</text><text x="884" y="352">Delivered</text><text x="884" y="378">demand D</text></g>
+    <path d="M16 430 H1024" stroke="#dedede"/>
+    <text x="16" y="460" font-size="17">Join by grid ID · 8,463 cells · G = residential + commercial PV generation · penetration P = G / D</text>
+  </g>
+</svg>
